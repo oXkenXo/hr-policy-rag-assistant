@@ -1,0 +1,19 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.gradio/
+*.py[cod]
+*.pem
+*.key
+.agents/
+.aws/
+.codex/
+
+/WA_Fn-UseC_-HR-Employee-Attrition.csv
+/Project Ideas AI Engineer Batch 1.pdf
+/PACKAGE_MANIFEST.json
+/references/
