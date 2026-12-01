@@ -27,3 +27,10 @@ dimulai dengan satu PDF tanpa akun cloud.
 
 Simpan API key di `asisten-hr/.env`. Gunakan
 [`.env.example`](asisten-hr/.env.example) sebagai template.
+
+## Versi Microsoft Foundry
+
+[Asisten Kebijakan HR versi Azure](asisten-hr_azure/README.md) ada di folder
+`asisten-hr_azure`. Versi ini memakai Azure OpenAI untuk embedding dan generasi
+jawaban, Azure AI Search untuk pencarian hybrid, dan Microsoft Entra ID untuk
+autentikasi. Statistik CSV dihitung secara lokal.

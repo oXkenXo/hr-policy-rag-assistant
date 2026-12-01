@@ -1,4 +1,4 @@
-"""The same question-answering workflow is used by notebooks and Gradio."""
+"""Search HR references and validate answers against the retrieved passages."""
 from .retrieval import retrieve
 from .schemas import Answer, validate_answer
 

@@ -74,13 +74,8 @@ digunakan kembali. PDF di proyek tetap tersedia.
 - [Arsitektur aplikasi](docs/architecture.md) mengikuti alur PDF, pencarian, dan jawaban.
 - [Dokumen referensi](data/raw/README.md) merinci lima PDF regulasi.
 - [Data hasil pemrosesan](data/processed/README.md) menjelaskan penyimpanan kutipan dan statistik.
-- [Catatan QA](reports/qa/STATUS.md) memisahkan pengujian aplikasi HR dari catatan workshop lama.
+- [Catatan QA](reports/qa/STATUS.md) menjelaskan pengujian aplikasi HR.
 
 `asisten-hr` adalah nama folder dan distribusi Python, sementara `asisten_hr`
 adalah nama modul impor yang dipakai kode dan notebook. Jalankan aplikasi HR
 dengan `python -m frontend.hr_policy`.
-
-## Referensi workshop RAG finansial
-
-[Panduan workshop RAG finansial](docs/learning_guide.md) mendampingi notebook dan
-contoh finansial BI/OJK. Entry point workshop adalah `python -m frontend.app`.

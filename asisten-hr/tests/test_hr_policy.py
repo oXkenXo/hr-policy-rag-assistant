@@ -119,7 +119,7 @@ def test_hr_chat_shows_examples_and_cited_sources_before_details():
     demo = build_app(lambda _: {
         "mode": "live", "status": "answered", "answer": "Jawaban THR.",
         "citations": [cited.metadata], "evidence": [retrieved, cited],
-    }, None, examples=["Kapan THR dibayar?"], compact_sources=True)
+    }, examples=["Kapan THR dibayar?"])
     try:
         assert demo.examples == ["Kapan THR dibayar?"]
         answer, details = demo.fn("Kapan THR dibayar?", []).split("<details>", 1)

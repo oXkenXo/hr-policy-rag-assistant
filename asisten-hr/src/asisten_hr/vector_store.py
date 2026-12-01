@@ -1,10 +1,10 @@
-"""Qdrant collections for local exercises and the HR chatbot."""
+"""Qdrant collections for HR retrieval in memory or in Qdrant Cloud."""
 from hashlib import sha256
 from urllib.parse import urlsplit
 from uuid import NAMESPACE_URL, uuid5
 from .embeddings import DIMENSIONS, MODEL_NAME, check_tokens
 
-COLLECTION = "rag_workshop"
+COLLECTION = "hr_local" #Table similar with dbms
 
 
 def create_vector_store(embeddings):
@@ -73,48 +73,3 @@ def index_documents(store, documents, tokenizer, *, reuse_complete=False):
     if count != len(documents):
         raise ValueError("Unexpected index size; create a fresh collection for a changed corpus.")
     return count
-
-
-SPARSE_MODEL = "Qdrant/bm25"
-HYBRID_COLLECTION = "rag_workshop_hybrid"
-
-
-def get_sparse_embeddings():
-    from langchain_qdrant import FastEmbedSparse
-
-    return FastEmbedSparse(model_name=SPARSE_MODEL)
-
-
-def create_hybrid_store(embeddings, sparse_embeddings):
-    """One point per passage, two named vector fields; Qdrant handles fusion."""
-    from qdrant_client import QdrantClient, models
-    from langchain_qdrant import QdrantVectorStore, RetrievalMode
-
-    client = QdrantClient(":memory:")
-    try:
-        client.create_collection(
-            collection_name=HYBRID_COLLECTION,
-            vectors_config={"dense": models.VectorParams(size=DIMENSIONS, distance=models.Distance.COSINE)},
-            sparse_vectors_config={"sparse": models.SparseVectorParams(modifier=models.Modifier.IDF)},
-        )
-        return QdrantVectorStore(
-            client=client, collection_name=HYBRID_COLLECTION,
-            embedding=embeddings, sparse_embedding=sparse_embeddings,
-            retrieval_mode=RetrievalMode.HYBRID, vector_name="dense", sparse_vector_name="sparse",
-        )
-    except Exception:
-        client.close()
-        raise
-
-
-def retrieval_views(hybrid_store, embeddings, sparse_embeddings):
-    """Compare all modes over exactly the same indexed points. Close the shared client once."""
-    from langchain_qdrant import QdrantVectorStore, RetrievalMode
-
-    shared = dict(client=hybrid_store.client, collection_name=HYBRID_COLLECTION,
-                  vector_name="dense", sparse_vector_name="sparse")
-    return {
-        "dense": QdrantVectorStore(**shared, embedding=embeddings, retrieval_mode=RetrievalMode.DENSE),
-        "sparse": QdrantVectorStore(**shared, sparse_embedding=sparse_embeddings, retrieval_mode=RetrievalMode.SPARSE),
-        "hybrid": hybrid_store,
-    }

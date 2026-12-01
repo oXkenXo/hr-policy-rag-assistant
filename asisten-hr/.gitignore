@@ -7,4 +7,3 @@ __pycache__/
 .ipynb_checkpoints/
 .gradio/
 reports/evaluation/*
-!reports/evaluation/README.md

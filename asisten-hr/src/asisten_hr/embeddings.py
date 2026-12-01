@@ -1,5 +1,5 @@
 """One embedding configuration for documents and questions."""
-MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2" #word2vec,fastext,tf-idf,bert,roberta,distilbert,albert,xlnet,paraphrase-multilingual-MiniLM-L12-v2
 MAX_TOKENS = 128
 DIMENSIONS = 384
 

@@ -1,38 +1,4 @@
 """Prepare text and metadata before building the vector index."""
-import json
-from pathlib import Path
-
-
-def read_corpus(path):
-    return json.loads(Path(path).read_text(encoding="utf-8"))
-
-
-def read_questions(path):
-    return [json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
-def baseline_documents(corpus):
-    """Convert already-curated passages into LangChain Documents; do not split again."""
-    from langchain_core.documents import Document
-
-    return [Document(page_content=section["text"], metadata={
-        "chunk_id": f"{source['id']}/{section['id']}",
-        "title": source["title"], "source_url": source["url"],
-        "source_type": "curated_paraphrase",
-    }) for source in corpus for section in source["sections"]]
-
-
-def load_documents(path):
-    """Optional Docling exercise: extract a local teaching PDF or HTML file."""
-    from langchain_docling.loader import DoclingLoader, ExportType
-
-    path = Path(path)
-    if not path.is_file() or path.suffix.lower() not in {".pdf", ".html", ".htm"}:
-        raise ValueError("Provide an existing local PDF or HTML file.")
-    documents = DoclingLoader(file_path=str(path.resolve()), export_type=ExportType.MARKDOWN).load()
-    if not documents or not any(d.page_content.strip() for d in documents):
-        raise ValueError("No document text extracted.")
-    return documents
 
 
 def split_documents(documents, tokenizer, chunk_size=96, chunk_overlap=16):

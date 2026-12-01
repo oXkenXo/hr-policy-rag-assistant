@@ -14,6 +14,3 @@ Lima PDF publik ini adalah sumber jawaban regulasi. Template
 Lihat [panduan menjalankan aplikasi](../../README.md#menjalankan-asisten-kebijakan-hr)
 untuk mengganti sumber. Pilih dokumen yang disetujui untuk diproses oleh
 Qdrant Cloud dan OpenRouter.
-
-Contoh [QRIS HTML](teaching/qris.html) berasal dari workshop RAG finansial. Korpus
-latihan finansial tersimpan di [data/baseline](../baseline).

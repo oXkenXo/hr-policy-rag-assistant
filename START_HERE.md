@@ -20,8 +20,9 @@ regulasi dan menghitung statistik attrition dari CSV lokal.
 | [Arsitektur](asisten-hr/docs/architecture.md) | Alur aplikasi dari dokumen sampai jawaban |
 | [Catatan QA](asisten-hr/reports/qa/STATUS.md) | Cara mengulang pengujian |
 
-## Referensi workshop RAG finansial
+## Pilih versi aplikasi
 
-[Panduan workshop RAG finansial](asisten-hr/docs/learning_guide.md) dan notebook
-Levels 1–2 memakai contoh finansial BI/OJK. Arsip pengajar dan materi batch
-tersedia di paket workshop aslinya.
+Gunakan [versi OpenRouter](asisten-hr/README.md) atau
+[versi Microsoft Foundry](asisten-hr_azure/README.md). Keduanya memakai
+PDF regulasi yang sama dan menghitung statistik dari CSV lokal.
+Versi Microsoft Foundry memakai Azure OpenAI dan Azure AI Search untuk alur RAG.

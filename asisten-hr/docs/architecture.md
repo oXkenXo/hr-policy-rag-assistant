@@ -45,5 +45,4 @@ dari CSV saat pertanyaan diajukan. Jalur ini tidak memanggil Qdrant atau OpenRou
 
 Mulai dari [latihan pencarian THR lokal](hr_implementation_guide.md#latihan-pencarian-thr-lokal).
 Latihan memakai koleksi Qdrant di memori sebelum peserta menyambungkan aplikasi
-ke Qdrant Cloud. Notebook finansial BI/OJK, pencarian hybrid, Ragas, dan
-LangSmith dibahas di [panduan workshop RAG finansial](learning_guide.md).
+ke Qdrant Cloud.

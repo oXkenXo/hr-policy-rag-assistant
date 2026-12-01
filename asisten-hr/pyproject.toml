@@ -11,16 +11,12 @@ dependencies = [
   "langchain-core", "langchain-text-splitters", "langchain-huggingface",
   "sentence-transformers", "transformers", "langchain-qdrant", "qdrant-client",
   "langchain-openai", "pydantic>=2,<3", "gradio==6.5.1", "python-dotenv",
-  "pandas", "matplotlib",
+  "openai",
 ]
 
 [project.optional-dependencies]
 hr = ["pypdf"]
-docling = ["langchain-docling"]
-hybrid = ["fastembed"]
-evaluation = ["ragas==0.4.1", "openai", "httpx"]
-observability = ["langsmith"]
-dev = ["pytest", "nbformat", "nbclient", "ipykernel"]
+dev = ["pytest", "httpx"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
