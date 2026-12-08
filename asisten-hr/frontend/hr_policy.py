@@ -149,7 +149,7 @@ def main():
     from asisten_hr.pipeline import ask
     from asisten_hr.vector_store import create_hr_vector_store, index_documents
 
-    chain = build_chain(settings["LLM_MODEL"], settings["OPENROUTER_API_KEY"], max_tokens=2048)
+    chain = build_chain(settings["LLM_MODEL"], settings["OPENROUTER_API_KEY"], max_tokens=8192)
     generate = make_generator(chain, include_sources=True)
     tokenizer = get_tokenizer()
     documents = read_handbooks(handbooks, tokenizer)
