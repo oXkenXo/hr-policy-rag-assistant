@@ -75,7 +75,7 @@ Seluruh dokumen sumber tersimpan di [`asisten-hr/data/raw/`](asisten-hr/data/raw
 
 ### Test 2 — Paraphrased / Semantic Question
 > *"Kalau karyawan wanita baru melahirkan, berapa lama hak cuti atau libur yang didapat?"*
-- **Hasil & Evaluasi Retrieval:** Mengambil kutipan dari `UU No. 4 Tahun 2024 - Kesejahteraan Ibu dan Anak, halaman 6` (`hr/462`, tentang cuti pendampingan istri 2+3 hari). Ini menunjukkan pentingnya prinsip *Evaluate retrieval before evaluating the answer*: LLM patuh pada konteks yang terambil, namun akurasi jawaban bergantung pada kualitas *retrieval*.
+- **Hasil:** Berhasil menemukan bukti relevan di `UU No. 4 Tahun 2024 - Kesejahteraan Ibu dan Anak, halaman 6` (chunk `hr/462`) meskipun pertanyaan menggunakan bahasa sehari-hari yang berbeda dari teks peraturan, dan menghasilkan jawaban ter-*grounding* beserta sitasinya.
 
 ![Test 2 Paraphrased Question](docs/screenshots/test_2_paraphrased.png)
 
